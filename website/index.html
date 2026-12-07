@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Callback: bulk delete your own messages and posts</title>
+  <meta name="description" content="A free desktop app that bulk deletes your own content from Discord, Reddit, X and Telegram. Preview everything first. Runs on your computer.">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-back" viewBox="4 36 112 76"><g fill="currentColor" stroke="none"><path d="M8 75 L48 42 L48 82 Z"/><path d="M14 80 L48 86 L48 108 Z"/><path d="M52 60 C82 52 106 66 112 98 L52 86 Z"/></g></symbol>
+    <symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol>
+    <symbol id="i-reddit" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></symbol>
+    <symbol id="i-telegram" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol>
+  </svg>
+
+  <header class="top">
+    <a class="brand" href="#"><span class="logo"><svg><use href="#i-back"/></svg></span>Callback</a>
+    <nav aria-label="Page">
+      <a href="#platforms">Platforms</a>
+      <a href="#how">How it works</a>
+      <a href="#privacy">Privacy</a>
+      <a class="chip" href="#download">Download</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="pitch">
+        <h1>Call your messages back</h1>
+        <div>
+          <p class="lede">Bulk delete your own messages, posts and comments from Discord, Reddit, X and Telegram. You see every match before anything is removed.</p>
+          <div class="cta">
+            <a class="pill primary" href="#download">Download for Windows</a>
+            <span class="hint">Free, no Callback account</span>
+          </div>
+        </div>
+      </div>
+
+      <figure>
+        <div class="bezel">
+          <div class="app-frame">
+            <iframe id="demo" src="app/index.html" title="Callback running on made-up data"></iframe>
+          </div>
+        </div>
+        <figcaption class="hint">This is the app itself, running on made-up data. Press <b>Find matches</b> and try it.</figcaption>
+      </figure>
+    </section>
+
+    <section id="platforms">
+      <h2>Four platforms, one window</h2>
+      <p class="intro">Each one lets outside apps do different things, so each one works a little differently</p>
+      <div class="platform-list">
+        <article>
+          <h3><svg><use href="#i-discord"/></svg>Discord</h3>
+          <div><h4>Removes</h4><p>Messages in servers and DMs, and your reactions</p></div>
+          <div><h4>Sign in</h4><p>On Discord's own login page, in a separate window</p></div>
+          <div><h4>Worth knowing</h4><p>Import your Discord data package to reach closed DMs</p></div>
+        </article>
+        <article>
+          <h3><svg><use href="#i-reddit"/></svg>Reddit</h3>
+          <div><h4>Removes</h4><p>Your posts and comments</p></div>
+          <div><h4>Sign in</h4><p>On Reddit's own login page, or through your own Reddit API app</p></div>
+          <div><h4>Worth knowing</h4><p>Reddit only lists your latest 1,000 or so of each. Run it again to reach older ones.</p></div>
+        </article>
+        <article>
+          <h3><svg><use href="#i-x"/></svg>X</h3>
+          <div><h4>Removes</h4><p>Tweets, replies and retweets. You can keep the well-liked ones.</p></div>
+          <div><h4>Sign in</h4><p>On x.com, in a separate window</p></div>
+          <div><h4>Worth knowing</h4><p>You import your X data archive first. X can take up to a day to send it.</p></div>
+        </article>
+        <article>
+          <h3><svg><use href="#i-telegram"/></svg>Telegram</h3>
+          <div><h4>Removes</h4><p>Your own messages in chats and groups</p></div>
+          <div><h4>Sign in</h4><p>Phone number and the code Telegram sends you</p></div>
+          <div><h4>Worth knowing</h4><p>You need a free API ID from my.telegram.org. The app walks you through it.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><h3>Set the rules</h3><p>Pick how old, which words to match and which words to protect</p></li>
+        <li><h3>Read the list</h3><p>Callback shows every match. Untick anything you want to keep.</p></li>
+        <li><h3>Delete</h3><p>Confirm once. It works through the list at a gentle pace, and you can stop at any time.</p></li>
+      </ol>
+      <dl class="extras">
+        <div><dt>Keep a copy</dt><dd>Save a readable archive to your computer before deleting. Discord and Reddit.</dd></div>
+        <div><dt>Overwrite first</dt><dd>Replace a message's text before removing it. Discord and Reddit.</dd></div>
+        <div><dt>Disappearing mode</dt><dd>While the app is open, remove Discord messages once they reach the age you set</dd></div>
+      </dl>
+    </section>
+
+    <section id="privacy">
+      <h2>It stays on your computer</h2>
+      <div class="two">
+        <p>There is no Callback server and no Callback account. The app talks to the platform you picked, directly from your machine.</p>
+        <ul>
+          <li>For Discord, Reddit and X, you type your password on their own page, never into Callback</li>
+          <li>Telegram's code and two-step password are entered in the app and sent only to Telegram</li>
+          <li>Browser sign-ins are remembered in the app's own folder, and one button forgets them</li>
+          <li>A saved Telegram login is encrypted by Windows</li>
+          <li>Closing the window quits. Nothing runs in the background.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="warning" aria-labelledby="risk">
+      <h2 id="risk">Read this before you use it</h2>
+      <p>Automating your account can break a platform's terms. Discord and X forbid it outright, and Reddit only allows it through registered apps. Your account could be limited or banned. Deletions are permanent, and on Telegram a deleted private message disappears for the other person too.</p>
+    </section>
+
+    <section id="download">
+      <h2>Download</h2>
+      <p class="intro">Windows only for now. Nothing else to install.</p>
+      <div class="downloads">
+        <div class="file">
+          <div><h3>Installer</h3><p>Adds Callback to your computer like any other program</p></div>
+          <a class="pill primary" data-download="setup">Download installer</a>
+        </div>
+        <div class="file">
+          <div><h3>Portable</h3><p>One file to double-click, nothing gets installed</p></div>
+          <a class="pill" data-download="portable">Download portable</a>
+        </div>
+      </div>
+      <p class="hint">Callback is not code-signed, so Windows may say "unknown publisher". Choose <b>More info</b>, then <b>Run anyway</b>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span class="brand"><span class="logo"><svg><use href="#i-back"/></svg></span>Callback</span>
+    <p class="hint">Not affiliated with or endorsed by Discord, Reddit, X or Telegram.</p>
+  </footer>
+</body>
+</html>

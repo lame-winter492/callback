@@ -1,0 +1,10 @@
+{
+  "appId": "app.callback.desktop.test",
+  "productName": "Callback Test",
+  "extraMetadata": { "name": "callback-test", "productName": "Callback Test", "callbackDemo": true },
+  "files": ["desktop/**", "lib/**", "public/**", "server.js", "test/mock-discord.js", "test/mock-telegram.js", "package.json"],
+  "directories": { "output": "dist-test" },
+  "publish": null,
+  "win": { "target": ["portable"] },
+  "portable": { "artifactName": "Callback-Test.exe" }
+}

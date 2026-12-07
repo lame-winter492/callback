@@ -1,0 +1,24 @@
+/* Only for the copy of the app that runs on the website. */
+
+/* There is no account to leave, and the connect screens ask for real details, so keep them out of reach. */
+#disconnect { display: none; }
+
+/* A phone is narrower than the app's smallest window: keep the main screen, drop what flanks it.
+   The servers are already picked, so the source list can go. */
+@media (max-width: 639px) {
+  .topbar { gap: 8px; padding: 0 8px; }
+  .topbar .brand { font-size: 0; }
+  .ptabs span, #demo-badge, #account, .sidebar { display: none !important; }
+  #app { grid-template-columns: 52px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+  .rail { grid-column: 1; grid-row: 1; flex-direction: column; justify-content: flex-start; }
+  .stage { grid-column: 2; grid-row: 1; }
+  .scroll { padding: 0 12px 24px; }
+  .sticky-actions .hint { display: none; }
+  .columns, .pair { grid-template-columns: minmax(0, 1fr); }
+  .choice { min-width: 0; width: 100%; }
+  .deletebar, .sticky-actions { margin-inline: -12px; padding-inline: 12px; }
+  .table-head:not(.log-row), .row-item:not(.log-row) { grid-template-columns: 20px minmax(0, 1fr); }
+  .table-head:not(.log-row) span:nth-of-type(n+2), .row-item:not(.log-row) :is(.where, .when) { display: none; }
+  .deletebar { justify-content: flex-end; }
+  .deletebar .hint { display: none; }
+}

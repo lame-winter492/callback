@@ -1,0 +1,64 @@
+{
+  "name": "callback",
+  "redditClientId": "",
+  "telegramApiId": "",
+  "telegramApiHash": "",
+  "version": "1.0.0",
+  "description": "Free desktop app to bulk delete your own content from Discord, Reddit, X and Telegram",
+  "author": "Callback",
+  "type": "module",
+  "private": true,
+  "main": "desktop/main.cjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node test/demo.js",
+    "test": "node --test test/app.test.js",
+    "desktop": "electron .",
+    "dist": "electron-builder",
+    "dist:test": "electron-builder --config electron-builder.test.json",
+    "ship": "node scripts/ship.mjs"
+  },
+  "build": {
+    "appId": "app.callback.desktop",
+    "productName": "Callback",
+    "files": [
+      "desktop/**",
+      "lib/**",
+      "public/**",
+      "server.js",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "publish": null,
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ]
+    },
+    "portable": {
+      "artifactName": "Callback.exe"
+    },
+    "nsis": {
+      "artifactName": "Callback-Setup.exe"
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  },
+  "devDependencies": {
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0"
+  },
+  "dependencies": {
+    "telegram": "^2.26.22"
+  }
+}

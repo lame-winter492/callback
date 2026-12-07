@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="session-key" content="__SESSION_KEY__">
+  <title>Callback</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-back" viewBox="4 36 112 76"><g fill="currentColor" stroke="none"><path d="M8 75 L48 42 L48 82 Z"/><path d="M14 80 L48 86 L48 108 Z"/><path d="M52 60 C82 52 106 66 112 98 L52 86 Z"/></g></symbol>
+    <symbol id="i-sweep" viewBox="0 0 24 24"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6.500 7l1 12a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1l1-12M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.500-7 5 14 2.500-7h4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.500 7a2 2 0 0 1 2-2h3.800l2 2.200h7.200a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-hash" viewBox="0 0 24 24"><path d="M9.500 4 8 20M16 4l-1.500 16M5 9h15M4 15h15"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="3.500"/><path d="M5 19.500c.8-3.500 3.500-5 7-5s6.200 1.500 7 5"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3.500 20 8v8l-8 4.500L4 16V8zM4 8l8 4.500L20 8M12 12.500v8"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5h14a1.500 1.500 0 0 1 1.500 1.500v8A1.500 1.500 0 0 1 19 16h-7l-4.500 3.500V16H5a1.500 1.500 0 0 1-1.500-1.500v-8A1.500 1.500 0 0 1 5 5z"/></symbol>
+    <symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol>
+    <symbol id="i-reddit" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></symbol>
+    <symbol id="i-telegram" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <button id="home" class="brand" title="Back to the start">
+      <span class="logo"><svg><use href="#i-back"/></svg></span>
+      Callback
+    </button>
+    <nav id="platform-tabs" class="ptabs" aria-label="Platforms" hidden>
+      <button data-platform="discord"><svg><use href="#i-discord"/></svg><span>Discord</span><i class="state-dot"></i></button>
+      <button data-platform="reddit"><svg><use href="#i-reddit"/></svg><span>Reddit</span><i class="state-dot"></i></button>
+      <button data-platform="x"><svg><use href="#i-x"/></svg><span>X</span><i class="state-dot"></i></button>
+      <button data-platform="telegram"><svg><use href="#i-telegram"/></svg><span>Telegram</span><i class="state-dot"></i></button>
+    </nav>
+    <div id="demo-badge" class="badge" hidden>Demo mode · fake data</div>
+    <div class="spacer"></div>
+    <div id="account" hidden>
+      <span class="avatar"><img id="avatar" alt="" hidden></span>
+      <span id="account-name"></span>
+      <button id="disconnect" class="chip-button">Disconnect</button>
+    </div>
+  </header>
+
+  <div id="error" role="alert" hidden></div>
+
+  <main id="picker" hidden>
+    <div class="bezel picker-bezel">
+      <div class="picker">
+        <div class="eyebrow">Callback</div>
+        <h1>Where do you want to clean up?</h1>
+        <p class="hint">Pick a platform. Everything runs on this computer, and you always see a preview before anything is deleted.</p>
+        <div class="platforms">
+          <button class="platform" data-platform="discord">
+            <span class="platform-icon"><svg><use href="#i-discord"/></svg></span>
+            <b>Discord</b>
+            <small class="p-sub" data-sub="discord" data-default="Messages, DMs and reactions">Messages, DMs and reactions</small>
+          </button>
+          <button class="platform" data-platform="reddit">
+            <span class="platform-icon"><svg><use href="#i-reddit"/></svg></span>
+            <b>Reddit</b>
+            <small class="p-sub" data-sub="reddit" data-default="Posts and comments">Posts and comments</small>
+          </button>
+          <button class="platform" data-platform="x">
+            <span class="platform-icon"><svg><use href="#i-x"/></svg></span>
+            <b>X</b>
+            <small class="p-sub" data-sub="x" data-default="Tweets, replies and retweets">Tweets, replies and retweets</small>
+          </button>
+          <button class="platform" data-platform="telegram">
+            <span class="platform-icon"><svg><use href="#i-telegram"/></svg></span>
+            <b>Telegram</b>
+            <small class="p-sub" data-sub="telegram" data-default="Your messages in chats and groups">Your messages in chats and groups</small>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <main id="x" hidden></main>
+  <main id="telegram" hidden></main>
+
+  <main id="reddit" hidden>
+    <div class="page">
+      <section id="r-connect">
+        <h2>Connect Reddit</h2>
+        <div class="surface">
+          <p class="hint" id="r-browser-note" hidden>Reddit sign-in needs the Callback desktop app.</p>
+          <div id="r-login">
+            <div class="warning">
+              <strong>Read this first.</strong> Reddit's terms only allow automated access through apps registered with
+              Reddit, and this signs in the way a browser does. Using it can get your account limited. Deletions are permanent.
+            </div>
+            <button type="button" id="r-login-button" class="pill wide">Log in with Reddit</button>
+            <p class="hint">Opens Reddit's real sign-in page in its own window; you type your password there, not here.
+              Reddit's own cookies are remembered between launches so the next login is one click;
+              <button type="button" class="text-button" id="r-forget">forget my Reddit login</button>.</p>
+            <details id="r-own">
+              <summary id="r-own-summary">Or use Reddit's official API with my own app</summary>
+              <ol class="steps">
+                <li>Open <code>reddit.com/prefs/apps</code> and choose <b>create another app</b>.</li>
+                <li>Pick <b>installed app</b>, any name, and set the redirect URI to
+                  <code id="r-redirect">http://localhost:65010/callback</code>.</li>
+                <li>Copy the short ID under the app's name, paste it here, then press the button above.</li>
+              </ol>
+              <label for="r-client">Reddit app ID<input id="r-client" class="field" autocomplete="off" spellcheck="false" placeholder="e.g. a1B2c3D4e5F6g7"></label>
+            </details>
+          </div>
+          <form id="r-demo" hidden>
+            <label for="r-token">Demo token<input id="r-token" class="field" type="password" autocomplete="off" value=""></label>
+            <p class="hint">Demo mode: enter <code>demo-token</code>.</p>
+            <button type="submit" class="pill wide">Connect</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="r-app" hidden>
+        <div id="r-rules">
+        <form id="r-filters">
+          <h2>What to remove</h2>
+          <div class="surface switches">
+            <label class="switch"><span>My posts<small>Text posts, links and images you submitted.</small></span><input type="checkbox" name="posts" checked></label>
+            <label class="switch"><span>My comments<small>Replies you wrote anywhere.</small></span><input type="checkbox" name="comments" checked></label>
+          </div>
+          <div class="columns">
+            <div class="surface">
+              <div class="eyebrow">When</div>
+              <label class="dial" id="dial-r-older"><span class="dial-label">Older than</span><output></output><input type="range" aria-label="Older than"></label>
+              <p class="hint">Only remove things at least this old.</p>
+            </div>
+            <div class="surface">
+              <div class="eyebrow">Content</div>
+              <label>Only if it contains<input class="field" name="keywords" placeholder="word, another phrase"></label>
+              <label>Keep if it contains<input class="field" name="keepKeywords" placeholder="word, another phrase"></label>
+              <label>Only in these subreddits<input class="field" name="subreddits" placeholder="gaming, r/pcmasterrace"></label>
+            </div>
+          </div>
+          <div class="actions sticky-actions">
+            <button type="submit" class="pill" id="r-preview"><svg><use href="#i-search"/></svg>Find matches</button>
+            <span class="hint">You review everything before anything is deleted. Reddit only lists your latest ~1,000 posts and ~1,000 comments.</span>
+          </div>
+        </form>
+
+        </div>
+        <div id="r-review" hidden>
+          <div class="review-head"><button type="button" id="r-back" class="chip-button">← Change rules</button><span class="hint" id="r-summary"></span></div>
+        <div class="surface status" id="r-status" hidden>
+          <div class="split">
+            <strong id="r-status-title"></strong>
+            <button id="r-stop" class="chip-button danger-text">Stop</button>
+          </div>
+          <progress id="r-bar" max="1"></progress>
+          <div class="hint" id="r-status-detail"></div>
+        </div>
+
+        <div id="r-results" hidden>
+          <h2 id="r-results-title"></h2>
+          <div class="table">
+            <div class="table-head">
+              <input type="checkbox" id="r-check-page" checked aria-label="Select this page">
+              <span>Post or comment</span><span>Where</span><span>Posted</span>
+            </div>
+            <div id="r-items" class="table-body"></div>
+          </div>
+          <div class="pager">
+            <button id="r-prev" class="chip-button">Previous</button>
+            <span class="hint" id="r-page-label"></span>
+            <button id="r-next" class="chip-button">Next</button>
+          </div>
+          <div class="surface">
+            <div class="eyebrow">Before deleting</div>
+            <label class="switch"><span>Save a local archive<small>A readable copy on this computer, written first.</small></span><input type="checkbox" id="r-archive" checked></label>
+            <label class="dial" id="dial-r-delay"><span class="dial-label">Pause between deletions</span><output></output><input type="range" aria-label="Pause between deletions"></label>
+            <label>Overwrite text before deleting
+              <input class="field" id="r-overwrite" maxlength="2000" placeholder="optional, e.g. .">
+            </label>
+            <p class="hint">Overwriting first stops Reddit-scraping archives from keeping the original text.</p>
+          </div>
+          <div class="deletebar"><span class="hint" id="r-delete-note"></span><button id="r-delete" class="pill danger"></button></div>
+        </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <main id="connect" hidden>
+    <div class="bezel">
+      <form class="welcome" id="connect-form">
+        <div class="art" aria-hidden="true">
+          <div class="gridlines"></div>
+          <div class="share-folder">
+            <div class="share-tab"></div>
+            <div class="share-body">
+              <div class="tile wave">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <div class="tile"></div>
+              <div class="tile hot"><svg><use href="#i-back"/></svg></div>
+            </div>
+          </div>
+          <div class="pitch">
+            <h1>Call your messages back</h1>
+            <p>Bulk remove your own Discord messages and reactions. Free, and everything runs on this computer.</p>
+          </div>
+        </div>
+
+        <div class="signin">
+          <div class="eyebrow">Connect</div>
+          <div class="warning">
+            <strong>Read this first.</strong> Discord's Terms of Service do not allow automating a user account.
+            Using this tool can get your account limited or banned. Deletions are permanent.
+          </div>
+
+          <label class="agree"><input type="checkbox" id="accept"> I understand the risk to my account</label>
+          <button type="button" id="login-discord" class="pill wide" hidden>Log in with Discord</button>
+          <button type="button" id="demo-connect" class="pill wide" hidden>Connect to the demo account</button>
+          <p class="hint" id="discord-browser-note" hidden>Discord sign-in needs the Callback desktop app.</p>
+          <p class="hint" id="login-discord-hint" hidden>Opens Discord's real sign-in page in its own window; you type your password there, not here.
+            Discord's own cookies are remembered between launches so the next login is one click;
+            <button type="button" class="text-button" id="discord-forget">forget my Discord login</button>.
+            Callback keeps what it needs in memory only and sends it only to Discord.</p>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <main id="app" hidden>
+    <nav class="rail" id="rail" aria-label="Sections">
+      <button data-view="cleanup" class="active" title="Cleanup"><svg><use href="#i-sweep"/></svg></button>
+      <button data-view="chats" title="Chats"><svg><use href="#i-chat"/></svg></button>
+      <button data-view="auto" title="Disappearing mode"><svg><use href="#i-clock"/></svg><span class="dot" id="auto-dot" hidden></span></button>
+      <button data-view="activity" title="Activity"><svg><use href="#i-pulse"/></svg></button>
+    </nav>
+
+    <aside class="sidebar">
+      <div class="bar-head">Sources <span class="count-badge" id="selected-count">0</span></div>
+      <div class="search">
+        <svg><use href="#i-search"/></svg>
+        <input id="search" type="search" placeholder="Search" aria-label="Search sources">
+        <kbd>/</kbd>
+      </div>
+      <div class="segmented" id="tabs">
+        <button data-tab="servers" class="active">Servers</button>
+        <button data-tab="dms">DMs</button>
+        <button data-tab="package">Package</button>
+      </div>
+      <div class="list-actions">
+        <button class="text-button" id="select-all">Select all</button>
+        <select id="dm-sort" class="sort-select" aria-label="Sort DMs" hidden>
+          <option value="recent">Recent activity</option>
+          <option value="oldest">Oldest chats</option>
+          <option value="newest">Newest chats</option>
+          <option value="friends">Friends longest</option>
+          <option value="name">Name A–Z</option>
+        </select>
+        <button class="text-button" id="select-none">Clear</button>
+      </div>
+      <div id="list" class="tree"></div>
+      <div id="add-channel" class="sidebar-foot">
+        <input id="channel-id" class="field" placeholder="Channel ID" title="For a closed DM that is not listed" inputmode="numeric">
+        <button id="channel-add" class="chip-button">Add</button>
+      </div>
+      <div id="package-upload" class="sidebar-foot column">
+        <label class="pill wide" for="package-file">Import package .zip</label>
+        <input id="package-file" type="file" accept=".zip" hidden>
+        <p class="hint">Discord: Settings → Data &amp; Privacy → Request all of my data. It also covers closed DMs and
+          servers you have left. It does not record pins, so pinned messages are <b>not</b> kept.</p>
+      </div>
+    </aside>
+
+    <section class="stage">
+      <div class="bar-head"><span id="view-title">Cleanup</span><span class="crumb" id="view-sub"></span></div>
+      <div class="scroll">
+        <div class="surface status" id="status" hidden>
+          <div class="split">
+            <strong id="status-title"></strong>
+            <button id="stop" class="chip-button danger-text">Stop</button>
+          </div>
+          <progress id="bar" max="1"></progress>
+          <div class="hint" id="status-detail"></div>
+        </div>
+
+        <div class="view" data-view="cleanup">
+          <div id="rules-mode">
+          <form id="filters">
+            <h2>What to remove</h2>
+            <div class="choices">
+              <label class="choice">
+                <input type="radio" name="mode" value="messages" checked>
+                <svg><use href="#i-chat"/></svg>
+                <span><b>My messages</b><small>Text, files, links</small></span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="mode" value="reactions">
+                <svg><use href="#i-check"/></svg>
+                <span><b>My reactions</b><small>Emoji you added</small></span>
+              </label>
+            </div>
+
+            <h2>Rules</h2>
+            <div class="columns">
+              <div class="surface">
+                <div class="eyebrow">When</div>
+                <label class="dial" id="dial-older"><span class="dial-label">Older than</span><output></output><input type="range" aria-label="Older than"></label>
+                <p class="hint">Only remove things at least this old.</p>
+                <label class="dial" id="dial-newer"><span class="dial-label">Newer than</span><output></output><input type="range" aria-label="Newer than"></label>
+                <p class="hint">Only remove things more recent than this.</p>
+                <div class="pair">
+                  <label>From<input class="field" type="date" name="after"></label>
+                  <label>To<input class="field" type="date" name="before"></label>
+                </div>
+              </div>
+
+              <div class="surface">
+                <div class="eyebrow">Content</div>
+                <label>Only if it contains<input class="field" name="keywords" placeholder="word, another phrase"></label>
+                <label>Keep if it contains<input class="field" name="keepKeywords" placeholder="word, another phrase"></label>
+                <fieldset>
+                  <legend>Types <span class="hint">none picked = everything</span></legend>
+                  <div class="chips" id="types"></div>
+                </fieldset>
+              </div>
+            </div>
+
+            <div class="surface switches">
+              <label class="switch"><span>Match whole words<small>"cat" will not match "concatenate".</small></span><input type="checkbox" name="wholeWord" checked></label>
+              <label class="switch"><span>Keep pinned messages<small>Pinned messages are left alone.</small></span><input type="checkbox" name="skipPinned" checked></label>
+              <label class="switch"><span>Thorough scan<small>Reads full history. Slower, skips threads.</small></span><input type="checkbox" name="deep"></label>
+            </div>
+
+            <div class="actions sticky-actions">
+              <button type="submit" class="pill" id="preview"><svg><use href="#i-search"/></svg>Find matches</button>
+              <span class="hint">You review everything before anything is deleted.</span>
+            </div>
+          </form>
+          </div>
+
+          <div id="review-mode" hidden>
+          <div class="review-head"><button type="button" id="back-to-rules" class="chip-button">← Change rules</button><span class="hint" id="rules-summary"></span></div>
+          <div id="results" hidden>
+            <h2 id="results-title"></h2>
+            <div class="table">
+              <div class="table-head">
+                <input type="checkbox" id="check-page" checked aria-label="Select this page">
+                <span>Message</span><span>Where</span><span>Sent</span>
+              </div>
+              <div id="items" class="table-body"></div>
+            </div>
+            <div class="pager">
+              <button id="prev" class="chip-button">Previous</button>
+              <span class="hint" id="page-label"></span>
+              <button id="next" class="chip-button">Next</button>
+            </div>
+
+            <div class="surface">
+              <div class="eyebrow">Before deleting</div>
+              <label class="switch"><span>Save a local archive<small>A readable copy on this computer, written first.</small></span><input type="checkbox" id="archive" checked></label>
+              <label class="switch"><span>Include attached files<small>Also download images and other files.</small></span><input type="checkbox" id="archive-files"></label>
+              <label class="dial" id="dial-delay"><span class="dial-label">Pause between deletions</span><output></output><input type="range" aria-label="Pause between deletions"></label>
+              <p class="hint">Longer pauses are gentler on Discord's rate limits.</p>
+              <label id="overwrite-row">Overwrite text before deleting
+                <input class="field" id="overwrite" maxlength="2000" placeholder="optional, e.g. .">
+              </label>
+            </div>
+            <div class="deletebar"><span class="hint" id="delete-note"></span><button id="delete" class="pill danger"></button></div>
+          </div>
+          </div>
+        </div>
+
+        <div class="view" data-view="chats" hidden>
+          <p id="chat-empty" class="hint">Pick a conversation: hover a DM or a channel on the left and press its chat button. This only reads, nothing is changed.</p>
+          <div id="chat-pane" class="chat" hidden>
+            <div class="chat-top">
+              <div><b id="chat-title"></b><small id="chat-count"></small></div>
+              <label class="chat-toggle"><input type="checkbox" id="chat-mine"> Only my messages</label>
+            </div>
+            <button id="chat-more" class="chip-button" hidden>Load older messages</button>
+            <div id="chat-log" class="chat-log"></div>
+          </div>
+        </div>
+
+        <div class="view" data-view="auto" hidden>
+          <h2>Disappearing mode</h2>
+          <div class="surface">
+            <p class="hint">Once a day while Callback is open, your messages in the selected sources are removed
+              when they reach the age you set. There is no preview and no archive. Pinned messages are kept.</p>
+            <div id="auto-off">
+              <label class="dial" id="dial-keep"><span class="dial-label">Keep my last</span><output></output><input type="range" aria-label="Keep my last"></label>
+              <button id="auto-start" class="pill"><svg><use href="#i-clock"/></svg>Turn on for selection</button>
+            </div>
+            <div id="auto-on" class="split" hidden>
+              <span id="auto-summary"></span>
+              <button id="auto-stop" class="chip-button danger-text">Turn off</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="view" data-view="activity" hidden>
+          <h2>Activity</h2>
+          <div class="table">
+            <div class="table-head log-row"><span>Time</span><span>Event</span></div>
+            <div id="log" class="table-body"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="confirm">
+    <form method="dialog">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-text"></p>
+      <div class="dialog-actions">
+        <button value="cancel" class="pill">Cancel</button>
+        <button value="ok" class="pill danger" id="confirm-ok"></button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
