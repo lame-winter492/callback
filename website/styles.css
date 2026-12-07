@@ -46,6 +46,8 @@ h4 { font-size: 12px; font-weight: 400; color: var(--muted); margin-bottom: 4px;
 .chip { display: inline-flex; align-items: center; height: 32px; padding: 0 16px; border-radius: 8px; background: var(--raised); box-shadow: var(--lift); color: var(--text); font-size: 14px; white-space: nowrap; }
 .chip:hover { background: #33302d; }
 
+footer .repo:hover { color: var(--text); }
+
 /* main actions are pills, as in the app */
 .pill {
   display: inline-flex;
@@ -135,7 +137,8 @@ footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
 @media (max-width: 639px) {
   h1 { font-size: 40px; letter-spacing: -.02em; }
   .top, main, footer { width: calc(100% - 32px); }
-  .top nav a:not(.chip) { display: none; }
+  .top nav a:not(.chip, .repo) { display: none; }
+  .top nav { gap: 16px; }
   section { padding-top: 80px; }
   .hero { padding-top: 40px; }
   .warning { margin-top: 80px; padding: 20px; }
